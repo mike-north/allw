@@ -37,7 +37,7 @@
 //! only directly after a base its range actually defines variants for:
 //!
 //! - **U+FE0E / U+FE0F** after a non-ASCII base listed in Unicode `emoji-variation-sequences.txt`
-//!   (Emoji 17.0; `EMOJI_VARIATION_BASES`), as in `⚠️` or `❤️`; or U+FE0F inside an emoji keycap
+//!   (Unicode 18.0.0; `EMOJI_VARIATION_BASES`), as in `⚠️` or `❤️`; or U+FE0F inside an emoji keycap
 //!   (ASCII `0`–`9`, `#` or `*`, then U+FE0F, then U+20E3, as in `1️⃣`);
 //! - **U+E0100–U+E01EF** (ideographic variation selectors) after a `Unified_Ideograph`, as in a
 //!   CJK ideographic variation sequence;
@@ -94,11 +94,11 @@
 //! The tables in `display/unicode_tables.rs` are generated, never edited by hand:
 //!
 //! ```text
-//! node scripts/gen-unicode-tables.mjs 17.0.0
+//! node scripts/gen-unicode-tables.mjs 18.0.0
 //! ```
 //!
 //! fetches `extracted/DerivedGeneralCategory.txt`, `PropList.txt` and
-//! `emoji/emoji-variation-sequences.txt` from <https://www.unicode.org/Public/17.0.0/ucd/> (or reads
+//! `emoji/emoji-variation-sequences.txt` from <https://www.unicode.org/Public/18.0.0/ucd/> (or reads
 //! them from `--ucd-dir <dir>`) and rewrites the file; the same version reproduces the same bytes.
 //! The SDK's display-vector test checks every mark its runtime's Unicode knows against the cap,
 //! and fails with this command when the runtime's Unicode is newer than [`UNICODE_VERSION`].
@@ -960,7 +960,7 @@ mod tests {
     }
 
     /// Unicode-version skew fails closed: a code point unassigned in the core's version (U+0378
-    /// and U+50000 are `Cn` in 17.0.0) counts toward a run of marks, so a mark from a later
+    /// and U+50000 are `Cn` in 18.0.0) counts toward a run of marks, so a mark from a later
     /// version cannot extend a run unflagged. Outside a run it is shown as-is.
     #[test]
     fn an_unassigned_code_point_counts_toward_a_mark_run() {
@@ -991,7 +991,7 @@ mod tests {
         );
     }
 
-    /// Spot checks against General_Category in Unicode 17.0.0 `UnicodeData.txt`.
+    /// Spot checks against General_Category in Unicode 18.0.0 `UnicodeData.txt`.
     #[test]
     fn is_combining_mark_matches_the_general_category() {
         // Mn or Me.
