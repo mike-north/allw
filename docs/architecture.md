@@ -90,6 +90,11 @@ just data it loads, so there's nothing new to allowlist. A hard constraint, not 
   allowlisted by publisher cert; the risk is ad-hoc CLI binaries, which we don't ship.
 - **The same WASM build is browser/worker-compatible** — which also unlocks the web fallback (below).
 
+CI reads the exact Node 24 release from `.node-version` so new Node releases cannot change pull request
+results. The CI pin check verifies that the core's display tables cover the pinned runtime's Unicode version.
+The weekly Node canary runs the workspace tests on the latest Node 24 release and signals when the pin or
+the tables need updating.
+
 ### Cross-surface FFI naming
 
 Both thin surfaces — `allw-wasm` (TS, `--target web`) and `crates/allw-uniffi` (Swift/Kotlin) — expose the

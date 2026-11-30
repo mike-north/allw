@@ -35,8 +35,9 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "24"
+          node-version-file: .node-version
           cache: pnpm
+      - run: node --test scripts/node-version.test.mjs
       - run: pnpm install --frozen-lockfile
       # Build first (topological order): packages that consume another package's *types* — e.g.
       # @allw/hook importing @allw/sdk — need that dependency's built `dist/*.d.ts` to exist before
@@ -60,7 +61,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "24"
+          node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       # Build the wasm-bindgen shell (the .wasm + glue are generated, not committed).
@@ -118,7 +119,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "24"
+          node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build:wasm
@@ -178,7 +179,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "24"
+          node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build:wasm
